@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados RAR - Coordenação SSS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        h1, h2, h3, .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        .tab-active {
+            border-bottom: 3px solid #ffffff;
+            color: #ffffff;
+            font-weight: bold;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stat-card {
+            transition: transform 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Cabeçalho -->
+    <header class="bg-[#cc092f] text-white sticky top-0 z-50 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <i class="fa-solid fa-chart-line text-white text-2xl"></i>
+                    <div>
+                        <span class="font-poppins font-bold text-lg tracking-tight uppercase block leading-none">COORDENAÇÃO SSS</span>
+                        <span class="text-[10px] text-red-200 uppercase tracking-widest">Resultados RAR</span>
+                    </div>
+                </div>
+                
+                <!-- Seletor de Mês -->
+                <div class="flex bg-[#a30725] rounded-lg p-1 text-sm font-semibold">
+                    <button onclick="setMonth('marco')" id="btn-month-marco" class="month-btn px-4 py-1.5 rounded-md transition-colors text-red-200">Março</button>
+                    <button onclick="setMonth('abril')" id="btn-month-abril" class="month-btn px-4 py-1.5 rounded-md transition-colors bg-white text-[#cc092f]">Abril</button>
+                </div>
+
+                <nav class="hidden md:flex space-x-6 h-full items-center text-xs font-semibold uppercase tracking-wider text-red-200">
+                    <button onclick="setTab('rentabilidade')" class="tab-btn px-2 py-7 transition-all tab-active" id="btn-rentabilidade">Rentabilidade</button>
+                    <button onclick="setTab('metas')" class="tab-btn px-2 py-7 transition-all" id="btn-metas">Metas Cliente</button>
+                    <button onclick="setTab('qualidade')" class="tab-btn px-2 py-7 transition-all" id="btn-qualidade">Qualidade & Risco</button>
+                    <button onclick="setTab('gestao')" class="tab-btn px-2 py-7 transition-all" id="btn-gestao">Gestão e Pessoas</button>
+                    <button onclick="setTab('projetos')" class="tab-btn px-2 py-7 transition-all" id="btn-projetos">Projetos</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        
+        <!-- ============================================== -->
+        <!-- ABA: RENTABILIDADE (Consolidado) -->
+        <!-- ============================================== -->
+        <section data-tab="rentabilidade" class="content-section active">
+            <div class="bg-slate-800 text-white py-16">
+                <div class="max-w-7xl mx-auto px-4 text-center md:text-left">
+                    <h2 class="text-4xl font-bold mb-2">Dados Gerais e Rentabilidade</h2>
+                    <p class="text-slate-300 flex items-center justify-center md:justify-start gap-2">
+                        <i class="fa-solid fa-coins"></i> Comparativo Fev - Mar - Abr
+                    </p>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 py-12 space-y-8">
+                <!-- Cards de Meses -->
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- FEV -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-slate-300 stat-card opacity-70">
+                        <h3 class="text-center font-bold text-slate-500 uppercase tracking-widest mb-4">Fevereiro (Base)</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between"><span class="text-slate-500">Receita Bruta:</span> <span class="font-bold text-slate-700">R$ 186.250,00</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Receita Líquida:</span> <span class="font-bold text-slate-700">R$ 158.312,50</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Custo Operacional:</span> <span class="font-bold text-red-500">R$ 115.236,48</span></div>
+                            <hr class="border-slate-100">
+                            <div class="flex justify-between text-lg"><span class="text-slate-600 font-bold">Resultado Final:</span> <span class="font-bold text-green-600">R$ 43.076,02</span></div>
+                            <div class="flex justify-between items-center"><span class="text-slate-500">Margem de Lucro:</span> <span class="bg-green-100 text-green-800 px-2 py-1 rounded font-bold">27,21%</span></div>
+                        </div>
+                    </div>
+                    <!-- MAR -->
+                    <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-blue-500 stat-card">
+                        <h3 class="text-center font-bold text-blue-800 uppercase tracking-widest mb-4">Março</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between"><span class="text-slate-500">Receita Bruta:</span> <span class="font-bold text-slate-700">R$ 155.600,00</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Receita Líquida:</span> <span class="font-bold text-slate-700">R$ 132.260,00</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Custo Operacional:</span> <span class="font-bold text-red-500">R$ 107.971,57</span></div>
+                            <hr class="border-slate-100">
+                            <div class="flex justify-between text-lg"><span class="text-slate-600 font-bold">Resultado Final:</span> <span class="font-bold text-green-600">R$ 24.288,43</span></div>
+                            <div class="flex justify-between items-center"><span class="text-slate-500">Margem de Lucro:</span> <span class="bg-green-100 text-green-800 px-2 py-1 rounded font-bold">18,36%</span></div>
+                        </div>
+                    </div>
+                    <!-- ABRIL -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-[#cc092f] stat-card transform scale-105 relative z-10">
+                        <div class="absolute -top-3 -right-3 bg-yellow-400 text-xs font-bold px-3 py-1 rounded-full shadow">Atual</div>
+                        <h3 class="text-center font-bold text-[#cc092f] uppercase tracking-widest mb-4">Abril</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between"><span class="text-slate-500">Receita Bruta:</span> <span class="font-bold text-slate-700">R$ 123.300,00</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Receita Líquida:</span> <span class="font-bold text-slate-700">R$ 104.805,00</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Custo Operacional:</span> <span class="font-bold text-red-500">R$ 104.391,25</span></div>
+                            <hr class="border-slate-100">
+                            <div class="flex justify-between text-lg"><span class="text-slate-600 font-bold">Resultado Final:</span> <span class="font-bold text-green-600">R$ 413,75</span></div>
+                            <div class="flex justify-between items-center"><span class="text-slate-500">Margem de Lucro:</span> <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded font-bold">0,39%</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Análise do Coordenador -->
+                <div class="bg-red-50 border-l-4 border-[#cc092f] p-6 rounded-r-xl shadow-sm mt-8">
+                    <h4 class="font-bold text-red-900 mb-2 flex items-center gap-2"><i class="fa-solid fa-bullhorn"></i> Análise do Coordenador</h4>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                        O resultado de abril foi impactado negativamente por conta do baixo número de processos encerrados em março. Em abril, o encerramento voltou a superar 200, o que trará o resultado para <strong>+20%</strong>. A entrada de processos, outro fator determinante para o faturamento e resultado final, segue constante.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- ABA: METAS CLIENTE - MARÇO -->
+        <!-- ============================================== -->
+        <section data-month="marco" data-tab="metas" class="content-section">
+            <div class="bg-[#1e293b] text-white py-16">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-4xl font-bold mb-2">Desempenho de Metas (Março)</h2>
+                    <p class="text-slate-400 italic">Acompanhamento dos KPIs contratuais</p>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 py-12 space-y-8">
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <!-- Êxito -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center">
+                        <p class="text-slate-400 text-xs font-bold uppercase mb-2">Êxito</p>
+                        <p class="text-3xl font-bold text-red-600 mb-1">26,4% <i class="fa-solid fa-arrow-down text-lg"></i></p>
+                        <p class="text-xs text-slate-500">Meta: 58%</p>
+                    </div>
+                    <!-- TKM -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center">
+                        <p class="text-slate-400 text-xs font-bold uppercase mb-2">TKM</p>
+                        <p class="text-2xl font-bold text-green-600 mb-1">R$ 7.050 <i class="fa-solid fa-arrow-up text-lg"></i></p>
+                        <p class="text-xs text-slate-500">Meta: R$ 7.694</p>
+                    </div>
+                    <!-- Acordos -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center">
+                        <p class="text-slate-400 text-xs font-bold uppercase mb-2">Acordos</p>
+                        <p class="text-3xl font-bold text-red-600 mb-1">21 <i class="fa-solid fa-arrow-down text-lg"></i></p>
+                        <p class="text-xs text-slate-500">Meta: 55</p>
+                    </div>
+                    <!-- Encerramentos -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center">
+                        <p class="text-slate-400 text-xs font-bold uppercase mb-2">Encerramentos</p>
+                        <p class="text-3xl font-bold text-red-600 mb-1">169 <i class="fa-solid fa-arrow-down text-lg"></i></p>
+                        <p class="text-xs text-slate-500">Meta: 215</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <h4 class="font-bold text-slate-800 mb-2"><i class="fa-solid fa-chart-simple text-blue-600 mr-2"></i> MRE (Março)</h4>
+                        <p class="text-sm text-slate-600 bg-white p-3 rounded border border-slate-100 font-semibold">P3 – Moderado com ticket reduzido</p>
+                    </div>
+                    <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                        <h4 class="font-bold text-blue-900 mb-2"><i class="fa-solid fa-clipboard-list text-blue-600 mr-2"></i> Plano de Ação</h4>
+                        <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5">
+                            <li>Despachos (especialmente nos casos migrados) para impulsionar sem êxito.</li>
+                            <li>Aprimoramento da esteira de acordos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- ABA: METAS CLIENTE - ABRIL -->
+        <!-- ============================================== -->
+        <section data-month="abril" data-tab="metas" class="content-section">
+            <div class="bg-[#1e293b] text-white py-16">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-4xl font-bold mb-2">Desempenho de Metas (Abril)</h2>
+                    <p class="text-slate-400 italic">Acompanhamento dos KPIs contratuais</p>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 py-12 space-y-8">
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <!-- Êxito -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center">
+                        <p class="text-slate-400 text-xs font-bold uppercase mb-2">Êxito</p>
+                        <p class="text-3xl font-bold text-red-600 mb-1">42% <i class="fa-solid fa-arrow-down text-lg"></i></p>
+                        <p class="text-xs text-slate-500">Meta: 51%</p>
+                    </div>
+                    <!-- TKM -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center">
+                        <p class="text-slate-400 text-xs font-bold uppercase mb-2">TKM</p>
+                        <p class="text-2xl font-bold text-green-600 mb-1">R$ 6.757 <i class="fa-solid fa-arrow-up text-lg"></i></p>
+                        <p class="text-xs text-slate-500">Meta: R$ 8.249</p>
+                    </div>
+                    <!-- Acordos -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center">
+                        <p class="text-slate-400 text-xs font-bold uppercase mb-2">Acordos</p>
+                        <p class="text-3xl font-bold text-red-600 mb-1">42 <i class="fa-solid fa-arrow-down text-lg"></i></p>
+                        <p class="text-xs text-slate-500">Meta: 65</p>
+                    </div>
+                    <!-- Encerramentos -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center">
+                        <p class="text-slate-400 text-xs font-bold uppercase mb-2">Encerramentos</p>
+                        <p class="text-3xl font-bold text-green-600 mb-1">223 <i class="fa-solid fa-arrow-up text-lg"></i></p>
+                        <p class="text-xs text-slate-500">Meta: 223</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <h4 class="font-bold text-slate-800 mb-2"><i class="fa-solid fa-chart-simple text-blue-600 mr-2"></i> MRE (Abril)</h4>
+                        <p class="text-sm text-slate-600 bg-white p-3 rounded border border-slate-100 font-semibold italic text-center text-slate-400 mt-4">Aguardando fechamento do trimestre</p>
+                    </div>
+                    <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                        <h4 class="font-bold text-blue-900 mb-2"><i class="fa-solid fa-clipboard-list text-blue-600 mr-2"></i> Plano de Ação</h4>
+                        <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5">
+                            <li>Despachos (especialmente nos casos migrados) para impulsionar sem êxito.</li>
+                            <li>Complemento das defesas dos casos migrados.</li>
+                            <li>Aprimoramento da esteira de acordos.</li>
+                            <li>Implementação do Jarvis para aceleração dos cálculos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- ABA: QUALIDADE E RISCO -->
+        <!-- ============================================== -->
+        <section data-tab="qualidade" class="content-section">
+            <div class="bg-amber-600 text-white py-16">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-4xl font-bold mb-2">Qualidade e Risco</h2>
+                    <p class="text-amber-100 italic">Monitoramento de prejuízos e satisfação do cliente</p>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 py-12 space-y-8">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- NPS -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-center items-center text-center">
+                        <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-4">NPS da Equipe</p>
+                        <div class="w-32 h-32 rounded-full border-8 border-green-500 flex items-center justify-center mb-4 relative">
+                            <span class="text-5xl font-bold text-slate-800">9</span>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-4">Meta: 10</p>
+                        <div class="w-full bg-slate-50 p-3 rounded text-sm text-slate-700 text-left">
+                            <strong class="block text-xs uppercase text-slate-400 mb-1">Principal Detração:</strong>
+                            Agilidade no retorno do atendimento.
+                        </div>
+                    </div>
+
+                    <!-- Prejuízos -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 md:col-span-2">
+                        <div class="flex justify-between items-center mb-6 border-b border-slate-100 pb-4">
+                            <h3 class="font-bold text-lg text-slate-800"><i class="fa-solid fa-triangle-exclamation text-amber-500 mr-2"></i> Prejuízos Processuais / Operacionais</h3>
+                            <div class="text-right">
+                                <span class="text-xs text-slate-400 uppercase font-bold block">Impacto Total</span>
+                                <span class="text-2xl font-bold text-red-600">R$ 341,72</span>
+                                <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-1 rounded ml-2">2 Ocorrências</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
+                                <div class="flex justify-between mb-1">
+                                    <span class="font-bold text-red-900 text-sm">MARÇO - GCPJ 2400899925</span>
+                                    <span class="font-bold text-red-700 text-sm">R$ 132,46</span>
+                                </div>
+                                <p class="text-xs text-red-800">Atraso na habilitação, indicado equivocadamente como PJE mas era PROJUDI. Perda de prazo para pagamento e multa.</p>
+                            </div>
+                            <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
+                                <div class="flex justify-between mb-1">
+                                    <span class="font-bold text-red-900 text-sm">ABRIL - GCPJ 2500281508</span>
+                                    <span class="font-bold text-red-700 text-sm">R$ 209,26</span>
+                                </div>
+                                <p class="text-xs text-red-800">Atraso na habilitação por inconsistência no retorno do primeiro lote pela empresa parceira. Perda de prazo para pagamento e multa.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 bg-green-50 p-4 rounded-lg border border-green-200">
+                            <h4 class="font-bold text-green-900 text-sm mb-1"><i class="fa-solid fa-shield-halved mr-1"></i> Ações de Mitigação</h4>
+                            <p class="text-xs text-green-800">Todos os casos migrados já foram devidamente habilitados.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagamentos em atraso -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-400">
+                            <i class="fa-regular fa-clock text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Pagamentos Recebidos em Atraso</h4>
+                            <p class="text-sm text-slate-500">Monitoramento da carteira</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-3xl font-bold text-green-500">0</span>
+                        <span class="text-xs text-slate-400 block uppercase">Ocorrências</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- ABA: GESTÃO E PESSOAS -->
+        <!-- ============================================== -->
+        <section data-tab="gestao" class="content-section">
+            <div class="bg-teal-700 text-white py-16">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-4xl font-bold mb-2">Gestão da Operação e Pessoas</h2>
+                    <p class="text-teal-100 italic">Movimentações, turnover e progresso da equipe</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-12">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Turnover -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-xl mb-6 text-slate-800 border-l-4 border-teal-500 pl-4">Indicador de Turnover</h3>
+                        <div class="flex items-center gap-6 mb-6">
+                            <div class="w-24 h-24 rounded-full border-8 border-teal-100 flex items-center justify-center">
+                                <span class="text-3xl font-bold text-teal-600">8%</span>
+                            </div>
+                            <div>
+                                <p class="text-slate-500 text-sm uppercase tracking-wide">Saídas no período</p>
+                                <p class="text-4xl font-bold text-slate-800">2</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-lg">
+                            <strong class="block text-xs uppercase text-slate-500 mb-2">Principais Motivos:</strong>
+                            <div class="flex gap-2 flex-wrap text-xs">
+                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">Remuneração</span>
+                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">Home Office</span>
+                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700">Local de Trabalho</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progressões -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="font-bold text-xl mb-6 text-slate-800 border-l-4 border-blue-500 pl-4">Progressões e Níveis</h3>
+                        <div class="flex flex-col items-center justify-center h-40 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+                            <i class="fa-solid fa-user-graduate text-3xl text-slate-300 mb-2"></i>
+                            <p class="text-slate-500 font-semibold text-center">Sem progressões no período</p>
+                            <p class="text-xs text-slate-400 mt-1">Advogado: Níveis mantidos (jr2, jr3)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- ABA: PROJETOS -->
+        <!-- ============================================== -->
+        <section data-tab="projetos" class="content-section">
+            <div class="bg-[#2c3e50] text-white py-16">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-4xl font-bold mb-2">Projetos e Projeções Futuras</h2>
+                    <p class="text-slate-300 italic">Planejamento focado no segundo semestre</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-12 space-y-8">
+                <h3 class="font-bold text-2xl text-slate-800 mb-6">Iniciativas em Andamento / Planejadas</h3>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Projeto 1 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="font-bold text-slate-800 leading-tight">Implementação do JARVIS</h4>
+                            <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Em Andamento</span>
+                        </div>
+                        <p class="text-xs text-slate-500 uppercase font-semibold mb-1">Impacto Esperado:</p>
+                        <p class="text-sm text-slate-700">Mais agilidade e qualidade nos cálculos para fins de liquidação e acordos.</p>
+                    </div>
+                    
+                    <!-- Projeto 2 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="font-bold text-slate-800 leading-tight">Disparos Automáticos</h4>
+                            <span class="bg-slate-100 text-slate-500 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Não Iniciado</span>
+                        </div>
+                        <p class="text-xs text-slate-500 uppercase font-semibold mb-1">Impacto Esperado:</p>
+                        <p class="text-sm text-slate-700">Mais agilidade e eficiência nos acordos.</p>
+                    </div>
+
+                    <!-- Projeto 3 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="font-bold text-slate-800 leading-tight">Despachos em 1º Grau</h4>
+                            <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Em Andamento</span>
+                        </div>
+                        <p class="text-xs text-slate-500 uppercase font-semibold mb-1">Impacto Esperado:</p>
+                        <p class="text-sm text-slate-700">Foco nas comarcas com mais condenação para reverter o posicionamento dos magistrados.</p>
+                    </div>
+
+                    <!-- Projeto 4 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="font-bold text-slate-800 leading-tight">Complemento de Defesa (Migrados)</h4>
+                            <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Em Andamento</span>
+                        </div>
+                        <p class="text-xs text-slate-500 uppercase font-semibold mb-1">Impacto Esperado:</p>
+                        <p class="text-sm text-slate-700">Reverter casos com defesa frágil da base migrada.</p>
+                    </div>
+
+                    <!-- Projeto 5 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="font-bold text-slate-800 leading-tight">Aditamento / Memoriais (Recursal)</h4>
+                            <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Em Andamento</span>
+                        </div>
+                        <p class="text-xs text-slate-500 uppercase font-semibold mb-1">Impacto Esperado:</p>
+                        <p class="text-sm text-slate-700">Buscar reversão das decisões desfavoráveis na base migrada.</p>
+                    </div>
+                </div>
+
+                <div class="mt-12 bg-gradient-to-r from-slate-100 to-white p-8 rounded-2xl border border-slate-200">
+                    <h3 class="font-bold text-xl text-slate-800 mb-4"><i class="fa-solid fa-rocket text-[#cc092f] mr-2"></i> Projeções Futuras (Próximo Mês)</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-[#cc092f] text-white flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-slate-800">Aumento da Entrada</h5>
+                                <p class="text-sm text-slate-600">Ampliar o número de UFs de atendimento.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-slate-800">Qualidade dos Encerramentos</h5>
+                                <p class="text-sm text-slate-600">Aumento gradativo da base própria a ser encerrada vs. base migrada.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-slate-400 text-xs">
+            <p>&copy; 2026 - Relatório de Resultados RAR TÉCNICA | COORDENAÇÃO SSS</p>
+            <p class="mt-2 md:mt-0 font-bold uppercase tracking-widest text-slate-300">Confidencial</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentMonth = 'marco'; 
+        let currentTab = 'rentabilidade'; 
+
+        function setMonth(month) {
+            currentMonth = month;
+            updateView();
+        }
+
+        function setTab(tabId) {
+            currentTab = tabId;
+            updateView();
+        }
+
+        function updateView() {
+            // Atualiza botões de aba
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+            });
+            const activeBtn = document.getElementById('btn-' + currentTab);
+            if (activeBtn) activeBtn.classList.add('tab-active');
+
+            // Atualiza botões de mês
+            document.querySelectorAll('.month-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-[#cc092f]');
+                btn.classList.add('text-red-200');
+            });
+            const activeMonthBtn = document.getElementById('btn-month-' + currentMonth);
+            if (activeMonthBtn) {
+                activeMonthBtn.classList.add('bg-white', 'text-[#cc092f]');
+                activeMonthBtn.classList.remove('text-red-200');
+            }
+
+            // Mostra seções lógicas: 
+            // Se a seção não tiver 'data-month', ela aparece nos dois meses (desde que a tab bata).
+            // Se tiver 'data-month', tem que bater mes e tab.
+            document.querySelectorAll('.content-section').forEach(section => {
+                const matchTab = section.dataset.tab === currentTab;
+                const matchMonth = !section.dataset.month || section.dataset.month === currentMonth;
+
+                if (matchTab && matchMonth) {
+                    section.classList.add('active');
+                } else {
+                    section.classList.remove('active');
+                }
+            });
+
+            // Smooth scroll
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Run on start
+        updateView();
+    </script>
+</body>
+</html>
